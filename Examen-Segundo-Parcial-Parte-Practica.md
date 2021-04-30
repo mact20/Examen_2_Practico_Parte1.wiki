@@ -3,8 +3,28 @@ Carlos Madruga Coronado		     A01283205
 José Miguel Carrillo Hernández       A01197266  
   
 # Introducción
+En este proyecto vamos a hacer uso de la memoria 24LC256 mediante un código el cual va a realizar las siguientes instrucciones:  
+1. Escribir 20 diferentes datos en las 20 primeras localidades de memoria de una 24LC256. Los datos serán ingresado por el usuario a través de la terminal.  
 
-Después de mostrar los resultados en la pantalla OLED se permite al usuario escribir en las localidades 21 a 24 con los valores que decida.  
+     a. Las localidades pares se suman y se almacena el resultado en la localidad 21.  
+
+     b. Las localidades nones se restan y se almacena el resultado en la localidad 22.  
+
+     c. Las localidades que son número primo se multiplican y se almacenan en la localidad 23.  
+
+     d. Las localidades que son múltiplo de 3 se eleva cada valor al cuadrado y se suman y se almacena en la localidad 24.  
+
+2. Al finalizar las operaciones, se muestran los datos usados en cada operación y el resultado de la misma en una pantalla OLED.  
+
+3. Después de mostrar los resultados en la pantalla OLED se permite al usuario escribir en las localidades 21 a 24 con los valores que decida.  
+
+4. Se toma el resultado de la suma de las localidades pares y se suman los valores recién agregados a las localidades 21 a 24. Se imprime el resultado en la pantalla OLED.  
+
+El objetivo de este proyecto es hace énfasis en el uso de la memoria para escribir y leer datos.  
+
+## Desarrollo
+
+Después de mostrar los resultados en la pantalla OLED se permite al usuario escribir en las localidades 21 a 24 con los valores que decida.
 ```` 
 nuevo21 = input("Ingresa un numero para la localidad 21: ")
 bus.write_i2c_block_data(address, 0x21, [nuevo21])
