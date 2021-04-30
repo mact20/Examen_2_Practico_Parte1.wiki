@@ -29,7 +29,28 @@ bus = smbus.SMBus(1) #creamos una variable bus a SMBus(1)
 address = 0x50       #Direccion a la memoria en i2c
 regmsbyte = 0x00     #Regitro en el que va escribir o leer.
 ````
-Vemos que también asignamos el valor del address que es 0x50 para el i2c y el bit del registro que va a empezar en 0x00.
+Vemos que también asignamos el valor del address que es 0x50 para el i2c y el bit del registro que va a empezar en 0x00.  
+
+Empezamos con la lectura de los 20 datos.
+````
+#Guardamos los 20 datos
+i,n = 0,20
+while i < n:
+   variable = input("Ingresa un numero: ")
+   #bVariable = StringToByte(variable)
+   bus.write_i2c_block_data(address, regmsbyte, [variable])
+   regmsbyte = regmsbyte + 0x01
+   i = i + 1
+````
+Se ve como implementamos un ciclo para guardar 20 números. Se guarda este dato en variable, luego lo escribimos en la localidad de la memoria. Finalmente aumentamos el valor de la localidad y la iteración a uno y repetimos.  
+
+Ya obtenido los 4 resultados los escribimos en sus respectivas localidades.
+````
+bus.write_i2c_block_data(address, 0x21, [resP])
+bus.write_i2c_block_data(address, 0x22, [resN])
+bus.write_i2c_block_data(address, 0x23, [resPr])
+bus.write_i2c_block_data(address, 0x24, [resM3])
+````
 
 
 Después de mostrar los resultados en la pantalla OLED se permite al usuario escribir en las localidades 21 a 24 con los valores que decida.
