@@ -31,7 +31,7 @@ regmsbyte = 0x00     #Regitro en el que va escribir o leer.
 ````
 Vemos que también asignamos el valor del address que es 0x50 para el i2c y el bit del registro que va a empezar en 0x00.  
 
-Empezamos con la lectura de los 20 datos.
+Continuamos con la lectura de los 20 datos.
 ````
 #Guardamos los 20 datos
 i,n = 0,20
