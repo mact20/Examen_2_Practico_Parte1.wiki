@@ -1,2 +1,2 @@
-Marco Aurelio Cepeda Treviño /n
+Marco Aurelio Cepeda Treviño \n
 Carlos Madruga Coronado
