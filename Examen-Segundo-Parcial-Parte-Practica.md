@@ -2,7 +2,8 @@ Marco Aurelio Cepeda Treviño         A00824947
 Carlos Madruga Coronado		     A01283205  
 José Miguel Carrillo Hernández       A01197266  
   
-  
+# Introducción
+
 Después de mostrar los resultados en la pantalla OLED se permite al usuario escribir en las localidades 21 a 24 con los valores que decida.  
 ```` 
 nuevo21 = input("Ingresa un numero para la localidad 21: ")
