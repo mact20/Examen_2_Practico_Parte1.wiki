@@ -23,6 +23,14 @@ En este proyecto vamos a hacer uso de la memoria 24LC256 mediante un código el 
 El objetivo de este proyecto es hace énfasis en el uso de la memoria para escribir y leer datos.  
 
 ## Desarrollo
+Para empezar con el código debemos crear una variable tipo bus al SMBUS(1)
+````
+bus = smbus.SMBus(1) #creamos una variable bus a SMBus(1)
+address = 0x50       #Direccion a la memoria en i2c
+regmsbyte = 0x00     #Regitro en el que va escribir o leer.
+````
+Vemos que también asignamos el valor del address que es 0x50 para el i2c y el bit del registro que va a empezar en 0x00.
+
 
 Después de mostrar los resultados en la pantalla OLED se permite al usuario escribir en las localidades 21 a 24 con los valores que decida.
 ```` 
