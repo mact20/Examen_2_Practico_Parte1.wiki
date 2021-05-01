@@ -1,6 +1,7 @@
+**Equipo GPU:**
 Marco Aurelio Cepeda Treviño         A00824947  
 Carlos Madruga Coronado		     A01283205  
-José Miguel Carrillo Hernández       A01197266  
+José Miguel Carrillo Hernández       A01197266
   
 # Introducción
 En este proyecto vamos a hacer uso de la memoria 24LC256 mediante un código el cual va a realizar las siguientes instrucciones:  
