@@ -53,7 +53,7 @@ while i < n:
    i = i + 1
 ````
 
-Se ve como implementamos un ciclo para guardar 20 números. Se guarda este dato en variable, luego lo escribimos en la localidad de la memoria. Finalmente aumentamos el valor de la localidad y la iteración a uno y repetimos.  
+Se ve como implementamos un ciclo para guardar 20 números. Se guarda este dato en una variable, luego lo escribimos en la localidad de la memoria. Finalmente aumentamos el valor de la iteración a uno y repetimos.  
 
 Ahora vamos a hacer las operaciones correspondiente a las localidades, se hace un ciclo donde checamos el numero de localidad en cualquiera de los cuatro casos, si se cumple tal condición se realiza la operación correspondiente.
 ````
@@ -110,16 +110,6 @@ print("")
 Para esto, se le pide ingresar el numero al usuario con el que quiere escribir en las localidades establecidas (21-24), posteriormente, se escribe este valor en la localidad ya establecida.  
   
 Al ya tener estos nuevos valores en las localidades, se toma el resultado de la suma de las localidades pares y se suman los valores recién agregados a las localidades 21 a 24 para posteriormente ser mostrados en la pantalla OLED.  
-```` 
-disp.clear()
-disp.display()
-width = disp.width
-height = disp.height
-image = Image.new('1', (width, height))
-draw = ImageDraw.Draw(image)
-draw.rectangle((0,0,width,height), outline=0, fill=0)
-````
-Primero lo que se hizo fue borrar los datos que se mostraban previamente en la pantalla, se creo una "imagen" de un rectángulo negro para poder sobreponer lo que se mostraba previamente y poner la pantalla en negro, lista para imprimir nuestro nuevo resultado.  
 ````
 #Limpiar display
 draw.rectangle((0,0,width,height), outline=0, fill=0)
@@ -134,4 +124,4 @@ draw.text((x, top+8),     str(respNueva),        font=font, fill=255)
 disp.image(image)
 disp.display()
 ````
-Finalmente, para mostrar nuestro nuevo resultado, primero se hizo la suma, de los nuevos datos ingresados a las localidades 21-24 junto con la suma de las localidades pares calculada anteriormente, se guarda esa suma y se imprime el resultado en la pantalla OLED. 
+Finalmente, para mostrar nuestro nuevo resultado, primero se hizo la limpieza del display, después la suma de los nuevos datos ingresados a las localidades 21-24 junto con la suma de las localidades pares calculada anteriormente, se guarda esa suma y se imprime el resultado en la pantalla OLED. 
