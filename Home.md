@@ -100,14 +100,12 @@ MemoryWrite(24, resM3)
 
 Después de mostrar los resultados en la pantalla OLED se permite al usuario escribir en las localidades 21 a 24 con los valores que decida.
 ```` 
-nuevo21 = input("Ingresa un numero para la localidad 21: ")
-bus.write_i2c_block_data(address, 0x21, [nuevo21])
-nuevo22 = input("Ingresa un numero para la localidad 22: ")
-bus.write_i2c_block_data(address, 0x22, [nuevo22])
-nuevo23 = input("Ingresa un numero para la localidad 23: ")
-bus.write_i2c_block_data(address, 0x23, [nuevo23])
-nuevo24 = input("Ingresa un numero para la localidad 24: ")
-bus.write_i2c_block_data(address, 0x24, [nuevo24])
+i = 21
+while i <= 24:
+    dataIn = input("Ingresa un numero para la localidad " + str(i) + ": ")
+    MemoryWrite(i,dataIn)
+    i = i + 1
+print("")
 ````  
 Para esto, se le pide ingresar el numero al usuario con el que quiere escribir en las localidades establecidas (21-24), posteriormente, se escribe este valor en la localidad ya establecida.  
   
@@ -123,9 +121,16 @@ draw.rectangle((0,0,width,height), outline=0, fill=0)
 ````
 Primero lo que se hizo fue borrar los datos que se mostraban previamente en la pantalla, se creo una "imagen" de un rectángulo negro para poder sobreponer lo que se mostraba previamente y poner la pantalla en negro, lista para imprimir nuestro nuevo resultado.  
 ````
-respNueva = resP + nuevo21 + nuevo22 + nuevo23 + nuevo24
-draw.text((x, top),       "RespNueva: " + str(resP),   font=font, fill=255)
-disp.clear()
+#Limpiar display
+draw.rectangle((0,0,width,height), outline=0, fill=0)
+
+#imprimir resultado de localidades Pares + nuevos valores localidades 21-24
+respNueva = resP + MemoryRead(21) + MemoryRead(22) + MemoryRead(23) + MemoryRead(24)
+
+print("Resultado de suma final mostrado en OLED...")
+draw.text((x, top),       "Suma Nueva: ",   font=font, fill=255)
+draw.text((x, top+8),     str(respNueva),        font=font, fill=255)
+
 disp.image(image)
 disp.display()
 ````
