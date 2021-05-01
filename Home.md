@@ -97,6 +97,18 @@ MemoryWrite(23, resPr)
 MemoryWrite(24, resM3)
 ````
 
+Ya guardados estos datos ahora vamos a desplegarlos en la pantalla OLED.  
+```python
+#Escribir resultados en pantalla OLED
+draw.text((x, top),       "Pares: " + str(MemoryRead(21)),   font=font, fill=255)
+draw.text((x, top+8),     "Nones: " + str(MemoryRead(22)),   font=font, fill=255)
+draw.text((x, top+16),    "Prims: " + str(MemoryRead(23)),   font=font, fill=255)
+draw.text((x, top+25),    "Mult3: " + str(MemoryRead(24)),   font=font, fill=255)
+
+disp.image(image)
+disp.display()
+````
+
 
 Después de mostrar los resultados en la pantalla OLED se permite al usuario escribir en las localidades 21 a 24 con los valores que decida.
 ```python
