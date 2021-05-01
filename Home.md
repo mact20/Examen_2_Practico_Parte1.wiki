@@ -34,7 +34,6 @@ Vemos que también asignamos el valor del address que es 0x50 para el i2c y el b
 
 Para la realización de este proyecto se hizo uso de dos funciones las cuales nos va a permitir escribir y leer en la memoria.  
 ````
-
 def MemoryWrite(targetAddress, data):
     bus.write_i2c_block_data(address,0x00,[targetAddress,data])
     time.sleep(0.01)
