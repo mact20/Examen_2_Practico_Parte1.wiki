@@ -4,7 +4,7 @@ Marco Aurelio Cepeda Treviño         A00824947
 Carlos Madruga Coronado		     A01283205  
 José Miguel Carrillo Hernández       A01197266
   
-# Introducción
+## Introducción
 En este proyecto vamos a hacer uso de la memoria 24LC256 mediante un código el cual va a realizar las siguientes instrucciones:  
 1. Escribir 20 diferentes datos en las 20 primeras localidades de memoria de una 24LC256. Los datos serán ingresado por el usuario a través de la terminal.  
 
@@ -140,6 +140,8 @@ Finalmente, para mostrar nuestro nuevo resultado, primero se hizo la limpieza de
 ## Video de Funcionalidad
 [Video Demostrativo](https://youtu.be/YYFUjVp63RI)
 
+## Conclusión
+En esta practica aprendimos el uso de i2d con mas de un dispositivo, así mostrando mas su funcionalidad la cual permite conectarse a varios esclavos. También se entendió a detalle el uso de la memoria 24LC256 para guardar distinta información en sus localidades, muy útil para entender como funcionan las memorias en los distintos aparatos electrónicos. Con esto ya tenemos mas información sobre el funcionamiento de las computadoras y ponerlo a práctica ayuda a su entendimiento.
 ***
 
 
