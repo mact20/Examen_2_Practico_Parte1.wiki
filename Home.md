@@ -26,7 +26,7 @@ El objetivo de este proyecto es hace énfasis en el uso de la memoria para escri
 
 ## Desarrollo
 Para empezar con el código debemos crear una variable tipo bus al SMBUS(1)
-````
+```python
 bus = smbus.SMBus(1) #creamos una variable bus a SMBus(1)
 address = 0x50       #Direccion a la memoria en i2c
 ````
