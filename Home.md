@@ -30,7 +30,7 @@ Para empezar con el código debemos crear una variable tipo bus al SMBUS(1)
 bus = smbus.SMBus(1) #creamos una variable bus a SMBus(1)
 address = 0x50       #Direccion a la memoria en i2c
 ````
-Vemos que también asignamos el valor del address que es 0x50 para el i2c.
+Vemos que también asignamos el valor del address que es 0x50 para la memoria conectada con i2c.
 
 Para la realización de este proyecto se hizo uso de dos funciones las cuales nos va a permitir escribir y leer en la memoria.  
 ```python
