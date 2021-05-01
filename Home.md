@@ -44,7 +44,7 @@ def MemoryRead(targetAddress):
     time.sleep(0.01)
     return bus.read_byte(address)
 ````
-Primero hacemos la escritura de los 20 numero y los escribimos en sus respectivas localidades.  
+Primero hacemos la escritura de los 20 numeros y los escribimos en sus respectivas localidades.  
 ````
 i,n = 0,20
 while i < n:
