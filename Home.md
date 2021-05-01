@@ -33,7 +33,7 @@ address = 0x50       #Direccion a la memoria en i2c
 Vemos que también asignamos el valor del address que es 0x50 para el i2c.
 
 Para la realización de este proyecto se hizo uso de dos funciones las cuales nos va a permitir escribir y leer en la memoria.  
-````
+```python
 def MemoryWrite(targetAddress, data):
     bus.write_i2c_block_data(address,0x00,[targetAddress,data])
     time.sleep(0.01)
@@ -45,7 +45,7 @@ def MemoryRead(targetAddress):
     return bus.read_byte(address)
 ````
 Primero hacemos la escritura de los 20 numeros y los escribimos en sus respectivas localidades.  
-````
+```python
 i,n = 0,20
 while i < n:
    dataIn = input("Ingresa el numero " + str(i+1) + ": ")
@@ -56,7 +56,7 @@ while i < n:
 Se ve como implementamos un ciclo para guardar 20 números. Se guarda este dato en una variable, luego lo escribimos en la localidad de la memoria. Finalmente aumentamos el valor de la iteración a uno y repetimos.  
 
 Ahora vamos a hacer las operaciones correspondiente a las localidades, se hace un ciclo donde checamos el numero de localidad en cualquiera de los cuatro casos, si se cumple tal condición se realiza la operación correspondiente.
-````
+```python
 i,n,resP,resN,resPr,resM3 = 0,20,0x00,0x00,0x01,0x00
 
 prcsP = ""
@@ -90,7 +90,7 @@ while i < n:
 ````
 
 Ya obtenido los 4 resultados los escribimos en sus respectivas localidades.
-````
+```python
 MemoryWrite(21, resP)
 MemoryWrite(22, resN)
 MemoryWrite(23, resPr)
@@ -99,7 +99,7 @@ MemoryWrite(24, resM3)
 
 
 Después de mostrar los resultados en la pantalla OLED se permite al usuario escribir en las localidades 21 a 24 con los valores que decida.
-```` 
+```python
 i = 21
 while i <= 24:
     dataIn = input("Ingresa un numero para la localidad " + str(i) + ": ")
@@ -110,7 +110,7 @@ print("")
 Para esto, se le pide ingresar el numero al usuario con el que quiere escribir en las localidades establecidas (21-24), posteriormente, se escribe este valor en la localidad ya establecida.  
   
 Al ya tener estos nuevos valores en las localidades, se toma el resultado de la suma de las localidades pares y se suman los valores recién agregados a las localidades 21 a 24 para posteriormente ser mostrados en la pantalla OLED.  
-````
+```python
 #Limpiar display
 draw.rectangle((0,0,width,height), outline=0, fill=0)
 
