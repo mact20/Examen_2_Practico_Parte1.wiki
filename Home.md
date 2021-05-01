@@ -125,3 +125,7 @@ disp.image(image)
 disp.display()
 ````
 Finalmente, para mostrar nuestro nuevo resultado, primero se hizo la limpieza del display, después la suma de los nuevos datos ingresados a las localidades 21-24 junto con la suma de las localidades pares calculada anteriormente, se guarda esa suma y se imprime el resultado en la pantalla OLED. 
+
+
+***
+# [Video Demostrativo](https://youtu.be/YYFUjVp63RI)
