@@ -44,6 +44,14 @@ def MemoryRead(targetAddress):
     time.sleep(0.01)
     return bus.read_byte(address)
 ````
+Primero hacemos la escritura de los 20 numero y los escribimos en sus respectivas localidades.  
+````
+i,n = 0,20
+while i < n:
+   dataIn = input("Ingresa el numero " + str(i+1) + ": ")
+   MemoryWrite(i,dataIn)
+   i = i + 1
+````
 
 Se ve como implementamos un ciclo para guardar 20 números. Se guarda este dato en variable, luego lo escribimos en la localidad de la memoria. Finalmente aumentamos el valor de la localidad y la iteración a uno y repetimos.  
 
