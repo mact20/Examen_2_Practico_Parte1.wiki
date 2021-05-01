@@ -24,7 +24,7 @@ En este proyecto vamos a hacer uso de la memoria 24LC256 mediante un código el 
 
 El objetivo de este proyecto es hace énfasis en el uso de la memoria para escribir y leer datos.  
 
-## Desarrollo
+# Desarrollo
 Para empezar con el código debemos crear una variable tipo bus al SMBUS(1)
 ```python
 bus = smbus.SMBus(1) #creamos una variable bus a SMBus(1)
