@@ -83,10 +83,10 @@ while i < n:
 
 Ya obtenido los 4 resultados los escribimos en sus respectivas localidades.
 ````
-bus.write_i2c_block_data(address, 0x21, [resP])
-bus.write_i2c_block_data(address, 0x22, [resN])
-bus.write_i2c_block_data(address, 0x23, [resPr])
-bus.write_i2c_block_data(address, 0x24, [resM3])
+MemoryWrite(21, resP)
+MemoryWrite(22, resN)
+MemoryWrite(23, resPr)
+MemoryWrite(24, resM3)
 ````
 
 
