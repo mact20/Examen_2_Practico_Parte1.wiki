@@ -50,29 +50,35 @@ Se ve como implementamos un ciclo para guardar 20 números. Se guarda este dato 
 Ahora vamos a hacer las operaciones correspondiente a las localidades, se hace un ciclo donde checamos el numero de localidad en cualquiera de los cuatro casos, si se cumple tal condición se realiza la operación correspondiente.
 ````
 i,n,resP,resN,resPr,resM3 = 0,20,0x00,0x00,0x01,0x00
-regmsbyte = 0x00
+
+prcsP = ""
+prcsN = ""
+prcsPr = ""
+prcsM3 = ""
+
 while i < n:
-  readVal = bus.read_i2c_block_data(address,regmsbyte, 1)
-  print(readVal[0])
-  #Sumar localidades pares y guardar en localidad 21
-  if (i % 2) == 0:
-    resP = resP + readVal[0]
-  #Restamos localidades nones y guardamos en localidad 22
-  else:
-    resN = resN - readVal[0]
-  
-  #Multiplicamos las localidades primas y guardamos en localidad 23
-  if i>=2:
+    readVal = MemoryRead(i)
+
+    #Sumar localidades pares y guardar en localidad 21
+    if (i % 2) == 0:
+        resP = resP + readVal
+        prcsP = prcsP + str(readVal) + " + "
+    #Restamos localidades nones y guardamos en localidad 22
+    else:
+        resN = resN - readVal
+        prcsN = prcsN + str(readVal) + " - "
+
+    #Multiplicamos las localidades primas y guardamos en localidad 23
     if esPrimo(i):
-      resPr = resPr * readVal[0]
-  
-  #Se elevan al cuadrado las localidades multiplo de 3 y se guardan en localidad 24
-  if (i % 3) == 0:
-    resM3 = resM3 + (readVal[0]*readVal[0])
-  
-  #Se suma 1 al registro a leer
-  regmsbyte = regmsbyte + 0x01
-  i = i + 1
+        resPr = resPr * readVal
+        prcsPr = prcsPr + str(readVal) + " * "
+
+    #Se elevan al cuadrado las localidades multiplo de 3 y se guardan en localidad 24
+    if (i % 3) == 0:
+        resM3 = resM3 + (readVal*readVal)
+        prcsM3 = prcsM3 + str(readVal) + "^2 + "
+
+    i = i + 1
 ````
 
 Ya obtenido los 4 resultados los escribimos en sus respectivas localidades.
